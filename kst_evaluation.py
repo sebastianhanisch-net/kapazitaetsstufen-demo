@@ -311,7 +311,7 @@ def verdict_schwelle(a: Analyse, klein: list, z999: list):
 
 
 def verdict_steigung(muster: str, z: list):
-    """Experiment 2: die Ersparnis wächst fast linear in 1 − γ. Die Vorhersage aus den Lasten der kürzesten Wege ist eine Untergrenze (zwei Fälle: Messung über der Vorhersage / gleich)."""
+    """Experiment 2: die Ersparnis wächst ungefähr linear in 1 − γ, zu kleinem γ hin flacher. Die Vorhersage aus den Lasten der kürzesten Wege ist eine Untergrenze (zwei Fälle: Messung über der Vorhersage / gleich)."""
     zz = z[0] if isinstance(z, list) else z
     abstand = zz["steigung"] - zz["steigung_vorhersage"]
     return "info", (f"Muster „{muster}“, γ = 0,999 (je {zz['n']} Instanzen): Die Ersparnis ist {prozent(zz['ersparnis'], 2)} %, das sind {zahl(zz['steigung'], 2)} je Einheit von 1 − γ. "

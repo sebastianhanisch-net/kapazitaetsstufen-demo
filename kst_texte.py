@@ -37,7 +37,7 @@ GRENZEN = """\
 
 **Gleichstand.** Bei $\\gamma = 0{,}5$ und $\\gamma = 1$ gibt es gleich teure Mischungen; die Demo wählt dann die kleinere Kapazität, dann weniger große Module. Gleiche Kosten heißen nicht gleiche Struktur.
 
-**Bekannte Grenzen.** Netze mit mehr als zehn Orten sind nicht gemessen. Die Heuristik ist eine Kürzeste-Wege-Heuristik; was für sie gilt, gilt nicht für andere Verfahren. Die Zeit in der Streamlit-Cloud ist nicht gemessen. Preise folgen einer Modellformel, echte Preislisten haben Staffeln, Mindestmengen und Fixkosten. Literatur: Lesestufen S, K und G im README; die Angaben sind vor der Veröffentlichung am Original zu prüfen."""
+**Bekannte Grenzen.** Netze mit mehr als zehn Orten sind nicht gemessen. Die Heuristik ist eine Kürzeste-Wege-Heuristik; was für sie gilt, gilt nicht für andere Verfahren. Die Zeit in der Streamlit-Cloud ist nicht gemessen. Preise folgen einer Modellformel, echte Preislisten haben Staffeln, Mindestmengen und Fixkosten. Die Demo zeigt ein Optimum und eine Heuristik, keine Gütegarantie; was zu Näherungsverfahren in der Literatur steht, ist im README mit der gelesenen Quelle genannt."""
 
 
 def obergrenze_kasten(a) -> str:

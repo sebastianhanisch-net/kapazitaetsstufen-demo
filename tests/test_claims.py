@@ -66,7 +66,11 @@ def test_steigung_ersparnis_geteilt_durch_rabatt():
     z8, z6 = ev.zelle_a("gleich", 0.8), ev.zelle_a("gleich", 0.6)
     assert [ev.zahl(x, 2) for x in (z999["steigung"], z8["steigung"], z6["steigung"])] == ["1,37", "1,35", "1,30"]
     assert ev.zahl(z999["steigung_vorhersage"], 2) == "1,32" and z999["steigung_vorhersage"] < z999["steigung"]
-    steht("1,37 (γ = 0,999), 1,35 (γ = 0,8) und 1,30 (γ = 0,6)")
+    z5 = ev.zelle_a("gleich", 0.5)
+    d999, d5 = ev.zelle_kurz(ev.waehle(ev.tabellen()["B"], muster="dominant", gamma=C.GAMMA_SCHEIN)), ev.zelle_a("dominant", 0.5)
+    assert [ev.zahl(x["steigung"], 2) for x in (z5, d999, d5)] == ["1,23", "1,88", "1,33"]
+    steht("1,37 (γ = 0,999), 1,35 (γ = 0,8), 1,30 (γ = 0,6) und 1,23 (γ = 0,5)")
+    steht("von 1,88 (γ = 0,999) auf 1,33 (γ = 0,5)")
     steht("(1,32 bei γ = 0,999)")
     for m in C.MUSTER:
         z = ev.zelle_kurz(ev.waehle(ev.tabellen()["B"], muster=m, gamma=C.GAMMA_SCHEIN))
@@ -209,6 +213,7 @@ def test_welche_module_stehen_wechselt_bei_weiteren_lasten_im_gamma():
     steht("bei Last 16 etwa ein 16er")
 
 
-def test_andrews_nur_vorsichtig_in_der_readme():
-    steht("nicht-uniform")
-    steht("Literatur nur in Kurzfassung gelesen, am Original zu prüfen")
+def test_literatur_nennt_die_gelesene_quelle_und_die_voraussetzung():
+    steht("arXiv 2611.06894")
+    steht("die dort zitierten Originalarbeiten sind nicht selbst gelesen")
+    steht("sofern NP nicht in $\\mathrm{ZPTIME}(n^{\\mathrm{polylog}\\,n})$ liegt")
